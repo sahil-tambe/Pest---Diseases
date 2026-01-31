@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload Crop Image - CropCare India</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102210",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+        .icon-lg {
+            font-size: 48px !important;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d1b0d] dark:text-white transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar -->
+<div class="w-full flex justify-center py-2 border-b border-[#e7f3e7] dark:border-[#1e3a1e] bg-background-light dark:bg-background-dark sticky top-0 z-50">
+<header class="flex w-full max-w-[960px] items-center justify-between px-4 py-3">
+<div class="flex items-center gap-4 text-[#0d1b0d] dark:text-primary">
+<div class="size-8 flex items-center justify-center bg-primary rounded-lg text-white">
+<span class="material-symbols-outlined">potted_plant</span>
+</div>
+<h2 id="headerTitle" class="text-lg font-bold leading-tight tracking-tight dark:text-white">Kisan Doctor</h2>
+</div>
+<div class="flex gap-3 items-center">
+    <select id="langSelect" class="language-select" onchange="onLanguageSelect(this.value)">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="mr">मराठी</option>
+    </select>
+    <button class="flex items-center justify-center rounded-xl h-10 bg-[#e7f3e7] dark:bg-[#1e3a1e] text-[#0d1b0d] dark:text-white px-3">
+        <span class="material-symbols-outlined">account_circle</span>
+    </button>
+</div>
+</header>
+</div>
+<!-- Page Content -->
+<main class="flex flex-1 justify-center py-8 px-4">
+<div class="layout-content-container flex flex-col max-w-[640px] flex-1 gap-8">
+<!-- PageHeading -->
+<div class="flex flex-col gap-3 text-center md:text-left">
+<h1 id="uploadTitle" class="text-[#0d1b0d] dark:text-white text-4xl md:text-5xl font-black leading-tight tracking-tight">Upload Crop Image</h1>
+<p id="uploadSubtitle" class="text-[#4c9a4c] dark:text-primary text-lg font-medium">Take a clear photo of affected leaf or plant to detect disease.</p>
+</div>
+<!-- Visual Guide / Image Illustration -->
+<div class="w-full @container">
+<div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-white dark:bg-[#1e3a1e] border-4 border-dashed border-primary/30 flex flex-col items-center justify-between p-6">
+<div id="imagePreviewArea" class="w-full flex-1 bg-center bg-no-repeat bg-contain flex items-center justify-center" style='background-image: url("https://storage.googleapis.com/kaggle-datasets-images/2516350/4270691/a4c244a20e9e5d965a970e0a533a38c6/dataset-card.jpg?t=2022-10-01-17-37-55");'></div>
+<div class="flex items-center gap-2 bg-primary/20 text-[#0d1b0d] dark:text-white px-4 py-2 rounded-full border border-primary/50">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span id="tipText" class="text-sm font-bold">Ideal focus: Close and clear</span>
+</div>
+</div>
+</div>
+<!-- ButtonGroup / Action Buttons -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<button id="takePhotoBtn" class="flex flex-col items-center justify-center gap-4 cursor-pointer rounded-xl h-48 bg-primary text-[#0d1b0d] hover:brightness-95 transition-all shadow-lg active:scale-95">
+<span class="material-symbols-outlined icon-lg">photo_camera</span>
+<span class="text-xl font-black uppercase tracking-wide">Take Photo</span>
+</button>
+<button id="galleryBtn" class="flex flex-col items-center justify-center gap-4 cursor-pointer rounded-xl h-48 bg-primary text-[#0d1b0d] hover:brightness-95 transition-all shadow-lg active:scale-95">
+<span class="material-symbols-outlined icon-lg">image</span>
+<span class="text-xl font-black uppercase tracking-wide">Gallery</span>
+</button>
+</div>
+<!-- Next Button -->
+<button id="nextBtn" class="w-full flex items-center justify-center gap-2 cursor-pointer rounded-xl h-12 bg-primary text-[#0d1b0d] hover:brightness-95 transition-all shadow-lg active:scale-95 font-bold text-lg uppercase tracking-wide">
+<span>Next</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<!-- ActionPanel / Tip Footer -->
+<div class="mt-4">
+<div class="flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/30 bg-primary/10 dark:bg-primary/5 p-6 md:flex-row md:items-center">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-12 rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<div class="flex flex-col">
+<p id="tipTitle" class="text-[#0d1b0d] dark:text-white text-lg font-bold leading-tight">Tip for better results</p>
+<p id="tipDescription" class="text-[#4c9a4c] dark:text-primary/80 text-base font-normal">Clear photos in good lighting give better results for disease detection.</p>
+</div>
+</div>
+<button id="learnMoreBtn" class="w-full md:w-auto flex items-center justify-center rounded-xl h-10 px-6 bg-primary text-[#0d1b0d] text-sm font-bold shadow-sm">
+<span class="truncate">Learn More</span>
+</button>
+</div>
+</div>
+<!-- Footer Accessibility Note -->
+<div class="flex flex-col items-center py-6 border-t border-[#e7f3e7] dark:border-[#1e3a1e] mt-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">verified</span>
+<p id="footerText" class="text-sm font-bold uppercase tracking-widest opacity-80">Farmer Friendly Design</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+<!-- Hidden file input for gallery -->
+<input type="file" id="fileInput" accept="image/*" style="display:none" />
+
+<!-- Camera modal -->
+<div id="cameraModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; z-index:9999; background:rgba(0,0,0,0.8); align-items:center; justify-content:center;">
+    <div class="camera-card">
+        <video id="cameraVideo" autoplay playsinline muted style="width:100%; max-width:600px; max-height:60vh; border-radius:8px; background:black;"></video>
+        <div class="camera-controls" style="flex-direction: column; width: 100%; max-width: 600px; gap: 16px;">
+            <button id="captureBtn" class="w-full flex items-center justify-center gap-2 cursor-pointer rounded-xl h-12 bg-primary text-[#0d1b0d] hover:brightness-95 transition-all shadow-lg active:scale-95 font-bold text-lg uppercase tracking-wide">
+                <span class="material-symbols-outlined">photo_camera</span>
+                <span>Take Picture</span>
+            </button>
+            <br>
+            <button id="closeCamBtn" class="w-full flex items-center justify-center gap-2 cursor-pointer rounded-xl h-12 bg-primary text-[#0d1b0d] hover:brightness-95 transition-all shadow-lg active:scale-95 font-bold text-lg uppercase tracking-wide">
+                <span class="material-symbols-outlined">close</span>
+                <span>Close</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script src="detect.js"></script>
+</body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Krishi Sahayak - Disease Diagnosis</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Noto+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102210",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        :root {
+            --checkbox-tick-svg: url('data:image/svg+xml,%3csvg viewBox=%270 0 16 16%27 fill=%27rgb(13,27,13)%27 xmlns=%27http://www.w3.org/2000/svg%27%3e%3cpath d=%27M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z%27/%3e%3c/svg%3e');
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d1b0d] dark:text-[#f8fcf8]">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<div class="flex flex-col">
+<div class="px-4 md:px-10 lg:px-40 flex justify-center py-5">
+<div class="flex-1 max-w-[960px]">
+<header class="flex items-center justify-between border-b border-solid border-primary/20 pb-3">
+<div class="flex items-center gap-4">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined text-3xl">potted_plant</span>
+</div>
+<h2 id="headerTitle" class="text-lg font-bold leading-tight tracking-tight">Kisan Doctor</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="hidden md:flex items-center gap-9">
+<a id="navHome" class="text-sm font-medium hover:text-primary transition-colors cursor-pointer" onclick="window.location.href='splashscreen.html'">Home</a>
+<a id="navMyCrops" class="text-sm font-medium hover:text-primary transition-colors underline decoration-primary underline-offset-8" href="#">My Crops</a>
+<a id="navExpertAdvice" class="text-sm font-medium hover:text-primary transition-colors" href="#">Expert Advice</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-primary/10 text-[#0d1b0d] dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-primary/10 text-[#0d1b0d] dark:text-white">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1 px-4 md:px-0">
+<!-- Hero Section: Uploaded Image -->
+<div class="@container">
+<div class="@[480px]:py-3">
+<div class="bg-cover bg-center flex flex-col justify-end overflow-hidden rounded-xl min-h-[300px] md:min-h-[400px] shadow-lg border-4 border-white dark:border-[#1a2e1a]" data-alt="Tomato leaf with brownish blight spots" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 40%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDHHnVkmvGOKbGhczCEut2U7gW4ReNV7QbGT1MxrdbQekdMF0zRPjTEjjb3Rec-uM1tGwEyHrgAhldhHWPRksaFUeC6MbU1Dbro67KF0w7pUfaed6MuwfQx4C-sILBl08KRhLTYOqHqR7GhdfrsPUqdNIIsEFqGDYRArcp3jj4Wc4KK8NP3Iuo6I2kzU-9BeH2HvUb8IZnW7JRr6hFOKBQ-n1MtdJJMV0GUCHuW8vqMhG-cgqGP64tiDigseCM_ggNQe3dxE-3zpAk");'>
+<div class="flex p-6">
+<p id="uploadedImage" class="text-white text-[24px] md:text-[32px] font-bold leading-tight">Your Uploaded Tomato Leaf</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Diagnosis Result Card -->
+<div class="p-4 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl overflow-hidden shadow-xl border-2 border-primary/20 bg-white dark:bg-[#1a2e1a] transition-all hover:border-primary/50">
+<div class="flex flex-col md:flex-row">
+<div class="w-full md:w-1/3 bg-center bg-no-repeat aspect-square bg-cover" data-alt="Close up comparison of healthy and infected tomato leaves" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBRwctP_KuWPAD0QvHehwIhKUUVGVHQyMt4DAC5o-vRzL6EcIyEaJT4HTmz110VQXaRBU85wBSh8I1izFj071c9YHpJj2-SWvDVcgkvmd2jR524Lkmn04xawgXRvJwDoOclWzdXoshyAbxfQzTdVz6_XoTzPcRGGa8cM-HxEPyu9il0o72tmee49ehpPoB-YWLugDMzxhrO9irRjIRRmPaqem_DlZNXbAshpXCxInchrGfLz1JZTsumDsfE59gX5TjWrrvjSHv2rVs");'>
+</div>
+<div class="flex w-full grow flex-col justify-center gap-2 p-6 md:p-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified</span>
+<p id="analysisComplete" class="text-primary text-sm font-bold uppercase tracking-wider">Analysis Complete</p>
+</div>
+<h1 id="diseaseTitle" class="text-[#0d1b0d] dark:text-white text-3xl font-bold leading-tight tracking-tight">Late Blight detected in Tomato</h1>
+<div class="flex flex-wrap items-center gap-4 mt-2">
+<div id="urgentTreatment" class="px-4 py-2 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full flex items-center gap-2 font-bold">
+<span class="material-symbols-outlined text-sm">warning</span>
+                                        Urgent Treatment Needed
+                                    </div>
+<p id="confidence" class="text-[#4c9a4c] dark:text-[#88c488] text-lg font-medium">Confidence: 94%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Treatment Section Header -->
+<div class="px-4 pb-3 pt-8">
+<h2 id="treatmentHeader" class="text-[#0d1b0d] dark:text-white text-[28px] font-bold leading-tight tracking-tight flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">medical_services</span>
+                        What to do?
+                    </h2>
+<p id="treatmentSubtitle" class="text-[#4c9a4c] dark:text-[#a0cfa0] mt-1">Follow these steps to save your crop</p>
+</div>
+<!-- Treatment Checklist -->
+<div class="px-4 space-y-2 mb-10">
+<label class="flex items-center gap-x-4 p-4 rounded-xl border border-primary/10 bg-white dark:bg-[#1a2e1a] hover:bg-primary/5 transition-all cursor-pointer shadow-sm">
+<input class="h-6 w-6 rounded border-[#cfe7cf] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-[#cfe7cf]" type="checkbox"/>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">delete_forever</span>
+<p id="treatment1" class="text-[#0d1b0d] dark:text-white text-lg font-medium">Remove and destroy infected leaves immediately</p>
+</div>
+</label>
+<label class="flex items-center gap-x-4 p-4 rounded-xl border border-primary/10 bg-white dark:bg-[#1a2e1a] hover:bg-primary/5 transition-all cursor-pointer shadow-sm">
+<input class="h-6 w-6 rounded border-[#cfe7cf] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-[#cfe7cf]" type="checkbox"/>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">group_off</span>
+<p id="treatment2" class="text-[#0d1b0d] dark:text-white text-lg font-medium">Isolate the affected plants from healthy ones</p>
+</div>
+</label>
+<label class="flex items-center gap-x-4 p-4 rounded-xl border border-primary/10 bg-white dark:bg-[#1a2e1a] hover:bg-primary/5 transition-all cursor-pointer shadow-sm">
+<input class="h-6 w-6 rounded border-[#cfe7cf] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-[#cfe7cf]" type="checkbox"/>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">vaccines</span>
+<p id="treatment3" class="text-[#0d1b0d] dark:text-white text-lg font-medium">Apply recommended copper-based fungicide spray</p>
+</div>
+</label>
+<label class="flex items-center gap-x-4 p-4 rounded-xl border border-primary/10 bg-white dark:bg-[#1a2e1a] hover:bg-primary/5 transition-all cursor-pointer shadow-sm">
+<input class="h-6 w-6 rounded border-[#cfe7cf] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-[#cfe7cf]" type="checkbox"/>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">water_drop</span>
+<p id="treatment4" class="text-[#0d1b0d] dark:text-white text-lg font-medium">Reduce irrigation to lower moisture levels</p>
+</div>
+</label>
+</div>
+<!-- Call to Action Section -->
+<div class="px-4 py-8 mb-20 bg-primary/5 rounded-2xl border-2 border-dashed border-primary/30 flex flex-col items-center text-center gap-6">
+<div class="space-y-2">
+<h3 id="needHelp" class="text-2xl font-bold">Need more help?</h3>
+<p id="expertDescription" class="text-base text-[#4c9a4c] dark:text-[#a0cfa0]">Talk to a plant expert for a detailed recovery plan</p>
+</div>
+<div class="flex flex-col md:flex-row gap-4 w-full justify-center max-w-md">
+<button id="callExpert" class="flex flex-1 items-center justify-center gap-3 bg-primary text-[#0d1b0d] font-bold text-lg py-4 px-8 rounded-xl shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">call</span>
+                            Call an Expert
+                        </button>
+<button id="chatWhatsApp" class="flex flex-1 items-center justify-center gap-3 bg-white dark:bg-[#1a2e1a] text-[#0d1b0d] dark:text-white border-2 border-primary font-bold text-lg py-4 px-8 rounded-xl shadow-md hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined">forum</span>
+                            Chat on WhatsApp
+                        </button>
+</div>
+</div>
+<!-- Footer Navigation (Bottom Bar for Mobile Feel) -->
+<div class="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#1a2e1a] border-t border-primary/10 py-4 px-4 flex justify-around md:hidden">
+<button class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined">home</span>
+<span class="text-xs">Home</span>
+</button>
+<button class="flex flex-col items-center text-gray-500">
+<span class="material-symbols-outlined">center_focus_strong</span>
+<span class="text-xs">Scan</span>
+</button>
+<button class="flex flex-col items-center text-gray-500">
+<span class="material-symbols-outlined">history</span>
+<span class="text-xs">Reports</span>
+</button>
+<button class="flex flex-col items-center text-gray-500">
+<span class="material-symbols-outlined">psychiatry</span>
+<span class="text-xs">Expert</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Aesthetic Footer for Desktop -->
+<footer class="hidden md:block py-10 text-center opacity-60 text-sm">
+<p id="footerText">© 2024 Krishi Sahayak - Empowering Indian Farmers</p>
+<div class="flex justify-center gap-4 mt-2">
+<a id="privacyPolicy" class="hover:text-primary" href="#">Privacy Policy</a>
+<a id="termsOfService" class="hover:text-primary" href="#">Terms of Service</a>
+<a id="contactSupport" class="hover:text-primary" href="#">Contact Support</a>
+</div>
+</footer>
+</div>
+</body>
+<script src="result.js"></script>
+</html>

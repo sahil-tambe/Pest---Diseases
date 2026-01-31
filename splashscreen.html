@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Kisan Doctor - Splash Screen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="splashscreen.css" rel="stylesheet"/>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #f6f8f6;
+            transition: background-color 0.3s duration;
+        }
+
+        html.dark, html.dark body {
+            background-color: #102210;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Layout Container -->
+    <div class="splash-container">
+        <!-- Subtle Earthy Accents / Background Decoration -->
+        <div class="bg-accent">
+            <div class="bg-accent-top"></div>
+            <div class="bg-accent-bottom"></div>
+            <div class="bg-accent-soil"></div>
+        </div>
+
+        <!-- Content Wrapper -->
+        <div class="splash-content">
+            <!-- Top Logo/Icon -->
+            <div class="splash-logo">
+                <span class="material-symbols-outlined">potted_plant</span>
+            </div>
+
+            <!-- Header Image: Friendly Indian Farmer Illustration -->
+            <div class="splash-image-wrapper">
+                <div class="splash-image-container" data-alt="Illustration of a happy Indian farmer using a smartphone in a green wheat field" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxSxCpjOAtPX4SMIYEft4_Ri5APtZVdihiT4qCc5L-s91lFfI-iDeMEfyKoMEBKxuntTvRbvLfm1zn5lQyjuW5eLjcKp5D9ctZP3lhfxKKxg6vNfKklHK873N2Mj646Dp3oDY7VITDO0oxkpjNJaH9BIiIm7RyYmA1MIAPOKINH_TvU0yEhtz4rFgzh2oF5ankOEreTiyjFW0mLTj3X2qfp6yTyUiqnC-UBin88SfohItdlffbc2ZHTxEs9ABfEOv5ZySANDztEMg")'>
+                    <!-- Overlay to ensure high contrast/friendly feel -->
+                    <div class="splash-image-overlay"></div>
+                </div>
+            </div>
+
+            <!-- Branding Block -->
+            <div class="splash-branding">
+                <h1>Kisan Doctor</h1>
+                <p>Early crop disease detection</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Redirect to index.html after 2 seconds
+        setTimeout(function() {
+            window.location.href = 'index.html';
+        }, 2000);
+    </script>
+</body>
+</html>
